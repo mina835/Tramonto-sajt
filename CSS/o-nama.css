@@ -1,0 +1,444 @@
+/* =========================================================
+   ABOUT STRANICA
+========================================================= */
+
+
+/* =========================================================
+   1. HERO SEKCIJA
+========================================================= */
+
+.about-hero {
+    position: relative;
+
+    min-height: 650px;
+
+    display: flex;
+    align-items: center;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(7, 9, 7, 0.9),
+            rgba(7, 9, 7, 0.4)
+        ),
+        url("../Slike/am11.jpg") center / cover no-repeat;
+}
+
+.about-hero-overlay {
+    position: absolute;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            to bottom,
+            rgba(0, 0, 0, 0.2),
+            transparent 50%,
+            rgba(0, 0, 0, 0.65)
+        );
+}
+
+.about-hero-content {
+    position: relative;
+    z-index: 1;
+
+    max-width: 800px;
+    padding-top: 80px;
+}
+
+.about-hero-content h1 {
+    margin-bottom: 30px;
+}
+
+.about-hero-content > p:last-child {
+    max-width: 500px;
+
+    color: rgba(255, 255, 255, 0.72);
+
+    font-size: 1.05rem;
+}
+
+
+/* =========================================================
+   2. NASA PRICA
+========================================================= */
+
+.about-story {
+    background: var(--cream);
+    color: var(--text-dark);
+}
+
+.about-story .section-label {
+    color: var(--gold-dark);
+}
+
+.about-story-grid {
+    display: grid;
+
+    grid-template-columns: 0.8fr 1.2fr;
+
+    align-items: start;
+
+    gap: 120px;
+}
+
+.about-story-heading h2 {
+    margin: 0;
+
+    color: var(--text-dark);
+}
+
+.about-story-heading h2 span {
+    color: var(--gold-dark);
+}
+
+.about-story-text {
+    max-width: 650px;
+}
+
+.about-story-text p {
+    color: #626159;
+}
+
+.about-story-text .about-lead {
+    margin-bottom: 30px;
+
+    color: var(--text-dark);
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.8rem;
+    line-height: 1.35;
+}
+
+.about-story-text p + p {
+    margin-top: 25px;
+}
+
+
+/* =========================================================
+   3. VELIKA SLIKA
+========================================================= */
+
+.about-full-image {
+    position: relative;
+
+    min-height: 650px;
+
+    display: flex;
+    align-items: center;
+
+    background:
+        url("../Slike/am1.jpg") center / cover no-repeat;
+}
+
+.about-full-overlay {
+    position: absolute;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(8, 10, 8, 0.85),
+            rgba(8, 10, 8, 0.2)
+        );
+}
+
+.about-full-content {
+    position: relative;
+    z-index: 1;
+}
+
+.about-full-content h2 {
+    max-width: 700px;
+    margin: 0;
+}
+
+.about-full-content h2 span {
+    color: var(--gold-light);
+}
+
+
+/* =========================================================
+   4. NASA VREDNOSTI
+========================================================= */
+
+.about-values {
+    background: var(--black-soft);
+}
+
+.values-grid {
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 20px;
+
+    margin-top: 60px;
+}
+
+.value-card {
+    position: relative;
+
+    min-height: 350px;
+
+    padding: 40px 35px;
+
+    background: var(--black-light);
+
+    border: 1px solid rgba(255, 255, 255, 0.06);
+
+    transition:
+        transform var(--transition),
+        border-color var(--transition);
+}
+
+.value-card:hover {
+    transform: translateY(-7px);
+
+    border-color: rgba(185, 154, 82, 0.4);
+}
+
+.value-number {
+    position: absolute;
+
+    top: 25px;
+    right: 25px;
+
+    color: rgba(185, 154, 82, 0.4);
+
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+}
+
+.value-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 55px;
+    height: 55px;
+
+    margin-bottom: 35px;
+
+    border: 1px solid var(--gold-dark);
+
+    color: var(--gold-light);
+
+    font-size: 1.3rem;
+}
+
+.value-card h3 {
+    margin-bottom: 15px;
+}
+
+.value-card p {
+    color: var(--text-muted);
+
+    font-size: 0.88rem;
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   5. GALERIJA
+========================================================= */
+
+.about-gallery {
+    overflow: hidden;
+
+    background: var(--green-dark);
+}
+
+.about-gallery-grid {
+    display: grid;
+
+    grid-template-columns:
+        1.25fr
+        0.75fr
+        1fr;
+
+    grid-template-rows:
+        300px
+        300px;
+
+    min-height: 600px;
+}
+
+
+/* Slike u galeriji */
+
+.about-gallery-image {
+    position: relative;
+
+    overflow: hidden;
+}
+
+.about-gallery-image img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: transform 0.8s ease;
+}
+
+.about-gallery-image:hover img {
+    transform: scale(1.03);
+}
+
+
+/* Pozicije slika */
+
+.about-gallery-main {
+    grid-column: 1;
+    grid-row: 1 / 3;
+}
+
+.about-gallery-top {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+.about-gallery-bottom {
+    grid-column: 2;
+    grid-row: 2;
+}
+
+
+/* =========================================================
+   6. TEKST U GALERIJI
+========================================================= */
+
+.about-gallery-text {
+    grid-column: 3;
+    grid-row: 1 / 3;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    padding: 55px;
+}
+
+.about-gallery-text h2 {
+    margin-bottom: 35px;
+
+    font-size: 2.7rem;
+    line-height: 1.15;
+}
+
+.about-gallery-text h2 span {
+    color: var(--gold-light);
+}
+
+.about-gallery-text .text-link {
+    align-self: flex-start;
+}
+
+
+/* =========================================================
+   7. RESPONSIVE - TABLET
+========================================================= */
+
+@media (max-width: 900px) {
+
+    /* Prica */
+
+    .about-story-grid {
+        grid-template-columns: 1fr;
+
+        gap: 50px;
+    }
+
+    .about-story-text {
+        max-width: 650px;
+    }
+
+
+    /* Galerija */
+
+    .about-gallery-grid {
+        grid-template-columns: 1fr 1fr;
+
+        grid-template-rows:
+            400px
+            250px
+            auto;
+    }
+
+    .about-gallery-main {
+        grid-column: 1 / 3;
+        grid-row: 1;
+    }
+
+    .about-gallery-top {
+        grid-column: 1;
+        grid-row: 2;
+    }
+
+    .about-gallery-bottom {
+        grid-column: 2;
+        grid-row: 2;
+    }
+
+    .about-gallery-text {
+        grid-column: 1 / 3;
+        grid-row: 3;
+
+        padding: 55px 40px;
+    }
+
+
+    /* Vrednosti */
+
+    .values-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+
+/* =========================================================
+   8. RESPONSIVE - MOBILNI
+========================================================= */
+
+@media (max-width: 600px) {
+
+    /* Galerija */
+
+    .about-gallery-grid {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .about-gallery-main {
+        height: 400px;
+    }
+
+    .about-gallery-top,
+    .about-gallery-bottom {
+        height: 260px;
+    }
+
+    .about-gallery-text {
+        min-height: 320px;
+
+        padding: 50px 25px;
+
+        justify-content: center;
+    }
+
+    .about-gallery-text h2 {
+        margin-bottom: 25px;
+
+        font-size: 2.2rem;
+    }
+
+
+    /* Vrednosti */
+
+    .values-grid {
+        grid-template-columns: 1fr;
+    }
+}

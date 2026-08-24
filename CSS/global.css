@@ -1,0 +1,830 @@
+/* =========================================================
+   GLOBAL.CSS
+   ZAJEDNICKI STILOVI ZA SVE STRANICE
+========================================================= */
+
+
+/* =========================================================
+   1. CSS PROMENLJIVE
+========================================================= */
+
+:root {
+
+    --black: #0b0c0a;
+    --black-soft: #121411;
+    --black-light: #1a1c18;
+
+    --green-dark: #1c2a20;
+    --green: #273b2b;
+    --green-light: #344b38;
+
+    --gold-dark: #92783d;
+    --gold: #b99a52;
+    --gold-light: #d2b86a;
+
+    --yellow: #d5ad32;
+
+    --cream: #f1ede3;
+    --white: #ffffff;
+
+    --text: #e9e4d9;
+    --text-muted: #aaa69c;
+    --text-dark: #292a25;
+
+    --border: rgba(185, 154, 82, 0.3);
+
+    --transition: 0.35s ease;
+}
+
+
+/* =========================================================
+   2. RESET I OSNOVNI STILOVI
+========================================================= */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+
+    width: 100%;
+    min-height: 100vh;
+
+    background: var(--black);
+    color: var(--text);
+
+    font-family: "Arial", "Helvetica", sans-serif;
+
+    overflow-x: hidden;
+}
+
+img {
+    display: block;
+
+    width: 100%;
+    max-width: 100%;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+h1,
+h2,
+h3,
+p {
+    margin-top: 0;
+}
+
+::selection {
+    background: var(--gold);
+    color: var(--black);
+}
+
+
+/* =========================================================
+   3. GLOBALNI LAYOUT
+========================================================= */
+
+.container {
+    width: min(90%, 1200px);
+
+    margin: 0 auto;
+}
+
+.section {
+    padding: 120px 0;
+}
+
+.section-label {
+    margin-bottom: 18px;
+
+    color: var(--gold-light);
+
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.28em;
+
+    text-transform: uppercase;
+}
+
+.section-heading {
+    max-width: 650px;
+
+    margin: 0 auto 60px;
+
+    text-align: center;
+}
+
+.section-heading h2 {
+    margin-bottom: 20px;
+}
+
+.section-heading > p:last-child {
+    color: var(--text-muted);
+}
+
+
+/* =========================================================
+   4. GLOBALNA TIPOGRAFIJA
+========================================================= */
+
+h1,
+h2,
+h3 {
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+}
+
+h1 {
+    margin-bottom: 25px;
+
+    font-size: clamp(3.5rem, 7vw, 6.8rem);
+    line-height: 0.95;
+    font-weight: 400;
+}
+
+h2 {
+    margin-bottom: 25px;
+
+    font-size: clamp(2.6rem, 5vw, 4.4rem);
+    line-height: 1;
+    font-weight: 400;
+}
+
+h3 {
+    font-size: 1.8rem;
+    font-weight: 400;
+}
+
+h1 span,
+h2 span {
+    color: var(--gold-light);
+}
+
+p {
+    font-size: 1rem;
+    line-height: 1.8;
+}
+
+
+/* =========================================================
+   5. NAVIGACIJA
+========================================================= */
+
+
+/* ---------------------------------------------------------
+   Osnovna navigacija
+--------------------------------------------------------- */
+
+.navbar {
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    z-index: 100;
+
+    width: 100%;
+
+    padding: 25px 0;
+
+    border-bottom:
+        1px solid
+        rgba(255, 255, 255, 0.08);
+
+    background:
+        linear-gradient(
+            to bottom,
+            rgba(0, 0, 0, 0.65),
+            transparent
+        );
+}
+
+.navbar-container {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 40px;
+}
+
+
+/* ---------------------------------------------------------
+   Logo
+--------------------------------------------------------- */
+
+.logo {
+    display: flex;
+    flex-direction: column;
+
+    color: var(--gold-light);
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    font-size: 1.65rem;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+    line-height: 1;
+}
+
+.logo span {
+    margin-top: 6px;
+
+    color: var(--cream);
+
+    font-family: Arial, sans-serif;
+
+    font-size: 0.48rem;
+    font-weight: 500;
+    letter-spacing: 0.3em;
+}
+
+
+/* ---------------------------------------------------------
+   Navigacioni meni
+--------------------------------------------------------- */
+
+.nav-menu {
+    display: flex;
+
+    align-items: center;
+
+    gap: 34px;
+}
+
+.nav-menu a {
+    position: relative;
+
+    color:
+        rgba(255, 255, 255, 0.82);
+
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+
+    transition:
+        color var(--transition);
+}
+
+.nav-menu a::after {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    bottom: -9px;
+
+    width: 0;
+    height: 1px;
+
+    background: var(--gold-light);
+
+    transition:
+        width var(--transition);
+}
+
+.nav-menu a:hover,
+.nav-menu a.active {
+    color: var(--gold-light);
+}
+
+.nav-menu a:hover::after,
+.nav-menu a.active::after {
+    width: 0;
+}
+
+
+/* ---------------------------------------------------------
+   Dugme navigacije
+--------------------------------------------------------- */
+
+.nav-button {
+    padding: 13px 21px;
+
+    border:
+        1px solid
+        var(--gold);
+
+    color: var(--gold-light);
+
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+
+    text-transform: uppercase;
+
+    transition:
+        all var(--transition);
+}
+
+.nav-button:hover {
+    background: var(--gold);
+
+    color: var(--black);
+}
+
+
+/* ---------------------------------------------------------
+   Mobilni meni
+--------------------------------------------------------- */
+
+.menu-toggle {
+    display: none;
+
+    width: 48px;
+    height: 48px;
+
+    padding: 0;
+
+    border: none;
+
+    background: none;
+
+    cursor: pointer;
+
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+
+    gap: 5px;
+
+    transition:
+        border-color var(--transition),
+        background var(--transition),
+        transform var(--transition);
+}
+
+.menu-toggle:hover {
+    transform: translateY(-2px);
+}
+
+.menu-toggle span {
+    display: block;
+
+    width: 20px;
+    height: 1px;
+
+    background: var(--gold-light);
+
+    transition:
+        transform 0.3s ease,
+        opacity 0.3s ease,
+        width 0.3s ease;
+}
+
+.menu-toggle.active span:nth-child(1) {
+    transform:
+        translateY(6px)
+        rotate(45deg);
+}
+
+.menu-toggle.active span:nth-child(2) {
+    opacity: 0;
+
+    width: 0;
+}
+
+.menu-toggle.active span:nth-child(3) {
+    transform:
+        translateY(-6px)
+        rotate(-45deg);
+}
+
+
+/* =========================================================
+   6. TEKSTUALNI LINKOVI
+========================================================= */
+
+.text-link {
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    color: var(--gold-light);
+
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+
+    text-transform: uppercase;
+
+    transition:
+        gap var(--transition);
+}
+
+.text-link:hover {
+    gap: 22px;
+}
+
+.text-link span {
+    font-size: 1.2rem;
+}
+
+
+/* =========================================================
+   7. GLOBALNA DUGMAD
+========================================================= */
+
+.btn {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    min-height: 52px;
+
+    padding: 0 30px;
+
+    border:
+        1px solid
+        transparent;
+
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+
+    text-transform: uppercase;
+
+    transition:
+        transform var(--transition),
+        background var(--transition),
+        color var(--transition),
+        border-color var(--transition);
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+}
+
+
+/* ---------------------------------------------------------
+   Zlatno dugme
+--------------------------------------------------------- */
+
+.btn-gold {
+    background: var(--gold);
+
+    border-color: var(--gold);
+
+    color: var(--black);
+}
+
+.btn-gold:hover {
+    background: var(--gold-light);
+
+    border-color: var(--gold-light);
+}
+
+
+/* ---------------------------------------------------------
+   Outline dugme
+--------------------------------------------------------- */
+
+.btn-outline {
+    border-color:
+        rgba(255, 255, 255, 0.45);
+
+    color: var(--white);
+}
+
+.btn-outline:hover {
+    border-color: var(--gold);
+
+    background: var(--gold);
+
+    color: var(--black);
+}
+
+
+/* =========================================================
+   8. FOOTER
+========================================================= */
+
+
+/* ---------------------------------------------------------
+   Footer osnovni stil
+--------------------------------------------------------- */
+
+.footer {
+    background: #080908;
+}
+
+.footer-grid {
+    display: grid;
+
+    grid-template-columns:
+        1.4fr
+        1fr
+        1fr
+        1fr;
+
+    gap: 50px;
+
+    padding: 80px 0;
+}
+
+
+/* ---------------------------------------------------------
+   Footer brend
+--------------------------------------------------------- */
+
+.footer-brand p {
+    max-width: 250px;
+
+    margin-top: 25px;
+
+    color: var(--text-muted);
+
+    font-size: 0.9rem;
+}
+
+
+/* ---------------------------------------------------------
+   Footer naslovi
+--------------------------------------------------------- */
+
+.footer h3 {
+    margin-bottom: 22px;
+
+    color: var(--gold-light);
+
+    font-family: Arial, sans-serif;
+
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+
+    text-transform: uppercase;
+}
+
+
+/* ---------------------------------------------------------
+   Footer linkovi i kontakt
+--------------------------------------------------------- */
+
+.footer-links,
+.footer-contact,
+.footer-social {
+    display: flex;
+
+    flex-direction: column;
+    align-items: flex-start;
+
+    gap: 12px;
+}
+
+.footer-links a,
+.footer-contact a,
+.footer-social a,
+.footer-contact p {
+    margin: 0;
+
+    color: var(--text-muted);
+
+    font-size: 0.85rem;
+
+    transition:
+        color var(--transition);
+}
+
+.footer-links a:hover,
+.footer-contact a:hover,
+.footer-social a:hover {
+    color: var(--gold-light);
+}
+
+
+/* ---------------------------------------------------------
+   Footer donji deo
+--------------------------------------------------------- */
+
+.footer-bottom {
+    padding: 22px 0;
+
+    border-top:
+        1px solid
+        rgba(255, 255, 255, 0.06);
+}
+
+.footer-bottom p {
+    margin: 0;
+
+    color: #68675f;
+
+    font-size: 0.7rem;
+}
+
+
+/* =========================================================
+   9. GLOBALNI RESPONSIVE
+========================================================= */
+
+
+/* ---------------------------------------------------------
+   Tablet — do 1000px
+--------------------------------------------------------- */
+
+@media (max-width: 1000px) {
+
+    .nav-menu {
+        gap: 20px;
+    }
+
+    .nav-button {
+        display: none;
+    }
+
+    .footer-grid {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+}
+
+
+/* ---------------------------------------------------------
+   Mobilni uredjaji — do 700px
+--------------------------------------------------------- */
+
+@media (max-width: 700px) {
+
+    /* Globalni layout */
+
+    .container {
+        width: min(90%, 520px);
+    }
+
+    .section {
+        padding: 80px 0;
+    }
+
+
+    /* Navigacija */
+
+    .navbar {
+        padding: 20px 0;
+    }
+
+    .navbar-container {
+        justify-content: center;
+    }
+
+    .logo {
+        font-size: 1.45rem;
+
+        text-align: center;
+    }
+
+    .nav-menu {
+        position: absolute;
+
+        top: 100%;
+        left: 0;
+        right: 0;
+
+        display: flex;
+
+        flex-direction: column;
+        align-items: center;
+
+        padding: 35px 25px 40px;
+
+        background:
+            linear-gradient(
+                180deg,
+                rgba(8, 12, 9, 0.98),
+                rgba(5, 8, 6, 0.98)
+            );
+
+        border-top:
+            1px solid
+            rgba(185, 154, 82, 0.18);
+
+        box-shadow:
+            0 25px 50px
+            rgba(0, 0, 0, 0.45);
+
+        opacity: 0;
+        visibility: hidden;
+
+        transform: translateY(-15px);
+
+        transition:
+            opacity 0.3s ease,
+            transform 0.3s ease,
+            visibility 0.3s ease;
+    }
+
+    .nav-menu.active {
+        opacity: 1;
+        visibility: visible;
+
+        transform: translateY(0);
+    }
+
+    .nav-menu a {
+        width: 100%;
+
+        padding: 15px 10px;
+
+        text-align: center;
+
+        color:
+            rgba(255, 255, 255, 0.8);
+
+        font-size: 0.82rem;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+
+        text-transform: uppercase;
+    }
+
+    .nav-menu a:hover,
+    .nav-menu a.active {
+        color: var(--gold-light);
+    }
+
+    .nav-menu a::after {
+        left: 50%;
+        bottom: 5px;
+
+        width: 0;
+
+        transform: translateX(-50%);
+    }
+
+    .nav-menu a:hover::after,
+    .nav-menu a.active::after {
+        width: 30px;
+    }
+
+    .menu-toggle {
+        display: flex;
+    }
+
+    .nav-button {
+        display: none;
+    }
+
+
+    /* Footer */
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+
+        gap: 40px;
+
+        padding: 60px 0;
+    }
+
+    .footer-brand {
+        padding-bottom: 15px;
+    }
+
+}
+
+
+/* ---------------------------------------------------------
+   Mali ekrani — do 400px
+--------------------------------------------------------- */
+
+@media (max-width: 400px) {
+
+    .container {
+        width: 92%;
+    }
+
+    .section {
+        padding: 65px 0;
+    }
+
+    h2 {
+        font-size: 2.3rem;
+    }
+
+}
